@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Benfords Law!</title>
+ <style>
+  body {
+   font-family: 'Courier New', monospace;
+   background: #fff8e1;
+   padding: 20px;
+   max-width: 600px;
+   margin: auto;
+  }
+
+  button {
+   font-family: inherit;
+   font-weight: 900;
+   padding: 10px;
+   background: orange;
+   border: none;
+   cursor: pointer;
+  }
+
+  .bar {
+   background: orange;
+   color: white;
+   margin: 4px 0;
+   padding: 3px;
+  }
+
+  .box {
+   background: white;
+   padding: 15px;
+   margin-top: 20px;
+  }
+ </style>
+</head>
+
+<body>
+ <h1>BENFORD'S LAW!</h1>
+ <p>what digit do real numbers start with most? guess 1-9</p>
+ <button id="addBtn">ADD 100 NUMBERS</button>
+ <p id="total">0 numbers</p>
+ <div id="chart"></div>
+
+ <div class="box">
+  <p>1 shows up 30% of the time, 9 only 5%.</p>
+  <p>going 1 to 2 is doubling, 8 to 9 is tiny, so numbers stay at 1 longer.</p>
+ </div>
+ <div class="credit">made by MFBAOHCMON :3</div>
+
+ <script>
+  let counts = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  let n = 1
+  let total = 0
+
+  document.getElementById('addBtn').addEventListener('click', () => {
+   for (let i = 0; i < 100; i++) {
+    n = n * 1.07
+    if (n > 1000000) n = Math.random() * 100 + 1
+    counts[parseInt(String(n)[0])]++
+    total++
+   }
+
+   document.getElementById('total').textContent = total + ' numbers'
+   let html = ''
+   for (let d = 1; d <= 9; d++) {
+    const p = Math.round(counts[d] / total * 100)
+    html += d + ": <div class='bar' style='width:" + (p * 8 + 30) + "px'>" + p + "%</div>"
+   }
+   document.getElementById('chart').innerHTML = html
+  })
+ </script>
+</body>
+
+</html>
